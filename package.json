@@ -36,7 +36,7 @@
         "better-sqlite3": "^9.4.3",
         "discord.js": "^14.14.1",
         "dotenv": "^16.4.5",
-        "shoukaku": "^4.0.1",
+        "shoukaku": "^4.2.0", 
         "signale": "^1.4.0",
         "tslib": "^2.6.2",
         "undici": "^6.7.1"
