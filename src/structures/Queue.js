@@ -50,17 +50,16 @@ class Queue extends Map {
         }
     }
 
+module.exports = Queue;
     async search(query) {
-        const node = this.client.shoukaku.options.nodeResolver(this.client.shoukaku.nodes);
-        const regex = /^https?:\/\//;
-        let result;
-        try {
-            result = await node.rest.resolve(regex.test(query) ? query : `${this.client.config.searchEngine}:${query}`);
-        } catch (err) {
-            return null;
-        }
-        return result;
+    const node = this.client.shoukaku.options.nodeResolver(this.client.shoukaku.nodes);
+    const regex = /^https?:\/\//;
+    try {
+        const result = await node.rest.resolve(regex.test(query) ? query : `${this.client.config.searchEngine}:${query}`);
+        return result || { loadType: 'EMPTY', data: [] };
+    } catch (err) {
+        console.error('Lavalink Search Error:', err);
+        return { loadType: 'ERROR', data: [] };
     }
 }
 
-module.exports = Queue;
