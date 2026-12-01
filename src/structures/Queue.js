@@ -50,7 +50,6 @@ class Queue extends Map {
         }
     }
 
-module.exports = Queue;
     async search(query) {
     const node = this.client.shoukaku.options.nodeResolver(this.client.shoukaku.nodes);
     const regex = /^https?:\/\//;
@@ -61,5 +60,6 @@ module.exports = Queue;
         console.error('Lavalink Search Error:', err);
         return { loadType: 'ERROR', data: [] };
     }
+  }
 }
-
+module.exports = Queue;
